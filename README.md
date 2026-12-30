@@ -2,6 +2,8 @@
 
 **English** | [Português](README.pt-BR.md)
 
+**[Open the site](https://gbllgh.github.io/ffr-resonance-counter/)**
+
 Shows how many Resonances you have used in **Final Fantasy Resonance** (Steam) and how many are left for the _Resonance Rapid Fire_ achievement, which asks for 400. The game does not display this number, but it does store it in the save. The site reads the file and shows it.
 
 | 362 of 400                                                           | 397 of 400                                                 | 400 of 400                                                                            |
@@ -17,7 +19,7 @@ _The three moments come from real saves, up to the achievement unlocking._
 
 ## How to use
 
-1. Open `index.html` in your browser.
+1. Open [the site](https://gbllgh.github.io/ffr-resonance-counter/). To use it offline, download the project and open `index.html`.
 2. In your file explorer, paste `%LOCALAPPDATA%\FFRS\Steam` and open the folder named after your account number.
 3. Drag a `GameSaveData` file onto the page, or click **Open save**. One file at a time. `GameSaveData0.sav` is the autosave.
 
