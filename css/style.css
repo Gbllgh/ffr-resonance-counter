@@ -1,4 +1,9 @@
 /* Base */
+@font-face {
+  font-family: VT323;
+  src: url("vt323.woff2") format("woff2");
+  font-display: swap;
+}
 :root {
   --night: #090922;
   --well: #0a0e44;

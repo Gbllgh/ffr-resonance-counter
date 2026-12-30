@@ -2,13 +2,17 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <!-- Só carrega arquivos do próprio site e bloqueia qualquer envio de dados pelo código. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Contador de Resonances</title>
     <meta
       name="description"
       content="Veja quantas Resonances você já usou em Final Fantasy Resonance (Steam) e quantas faltam para o achievement de 400, lendo o seu save no navegador."
     />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/save-reader.js" defer></script>
     <script src="js/crystal.js" defer></script>

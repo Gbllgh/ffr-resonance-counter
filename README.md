@@ -24,13 +24,14 @@ O número só muda depois de salvar no jogo e abrir o arquivo de novo.
 
 HTML, CSS e JavaScript puros, sem build e sem dependências para instalar.
 
-| Arquivo             | Função                                                 |
-| ------------------- | ------------------------------------------------------ |
-| `index.html`        | Estrutura e textos da página                           |
-| `css/style.css`     | Aparência; as cores ficam em variáveis no `:root`      |
-| `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador     |
-| `js/crystal.js`     | Cristal em SVG com 400 facetas, uma por Resonance      |
-| `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro |
+| Arquivo             | Função                                                  |
+| ------------------- | ------------------------------------------------------- |
+| `index.html`        | Estrutura e textos da página                            |
+| `css/style.css`     | Aparência; as cores ficam em variáveis no `:root`       |
+| `css/vt323.woff2`   | Fonte VT323, guardada no projeto, com a licença ao lado |
+| `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador      |
+| `js/crystal.js`     | Cristal em SVG com 400 facetas, uma por Resonance       |
+| `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro  |
 
 ## Como o save é lido
 
@@ -57,6 +58,13 @@ O `.sav` tem um cabeçalho de 32 bytes, seguido de um save da Unreal Engine 5 (G
 | `SavedDateTime`   | Data e hora do save        |
 
 O `finishblowCount` foi conferido no jogo em dezembro de 2026: subiu 1 a cada Resonance salva, de 375 até 400, quando a conquista foi liberada.
+
+## Privacidade
+
+- O save é lido no navegador de quem usa e não é enviado a ninguém.
+- O navegador guarda só o nome do arquivo, o total, os staggers, o tempo de jogo e a data do último save aberto. Não há cookies.
+- O site não carrega nada de fora. Uma regra no `index.html` (Content Security Policy) bloqueia envios de dados pelo código da página.
+- Não publique seu arquivo `.sav`.
 
 ## Limites
 
