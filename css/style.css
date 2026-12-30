@@ -215,6 +215,12 @@ footer {
   font-size: 20px;
 }
 
+/* Mesma altura com e sem save aberto, para a janela não pular. */
+@media (min-width: 681px) {
+  .window {
+    min-height: 693px;
+  }
+}
 @media (max-width: 680px) {
   .window {
     padding-top: 64px;
