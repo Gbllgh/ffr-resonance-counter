@@ -2,19 +2,18 @@
 
 Mostra quantas Resonances você já usou em **Final Fantasy Resonance** (Steam) e quantas faltam para o achievement _Resonance Rapid Fire_, que pede 400. O jogo não exibe esse número, mas grava no save. O site lê o arquivo e mostra.
 
-![Contador com 163 de 400 Resonances e o ritmo entre dois saves](docs/preview.png)
+![Contador com 163 de 400 Resonances](docs/preview.png)
 
-_A imagem usa saves fictícios._
+_A imagem usa um save fictício._
 
 - Lê o save no próprio navegador, sem enviar nem alterar o arquivo.
-- Calcula as Resonances por hora e o tempo de jogo que falta, a partir de dois ou mais saves.
 - Mostra também os staggers, que têm um achievement de 1.000.
 
 ## Como usar
 
 1. Abra o `index.html` no navegador.
 2. Clique em **Abrir save** e cole `%LOCALAPPDATA%\FFRS\Steam` no campo de nome da janela.
-3. Entre na pasta com o número da sua conta e escolha um ou mais arquivos `GameSaveData`. O `GameSaveData0.sav` é o autosave.
+3. Entre na pasta com o número da sua conta e escolha um arquivo `GameSaveData`. Se abrir vários, o site mostra o mais recente. O `GameSaveData0.sav` é o autosave.
 
 O número só muda depois de salvar no jogo e abrir o arquivo de novo.
 
@@ -22,15 +21,14 @@ O número só muda depois de salvar no jogo e abrir o arquivo de novo.
 
 HTML, CSS e JavaScript puros, sem build e sem dependências para instalar.
 
-| Arquivo             | Função                                                  |
-| ------------------- | ------------------------------------------------------- |
-| `index.html`        | Estrutura e textos da página                            |
-| `css/style.css`     | Aparência; as cores ficam em variáveis no `:root`       |
-| `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador      |
-| `js/stats.js`       | Cálculos sobre o histórico: save atual, ritmo, junção   |
-| `js/crystal.js`     | Cristal de 400 facetas em SVG                           |
-| `js/app.js`         | Liga tudo à tela: botões, histórico e mensagens de erro |
-| `tests/`            | Testes do leitor e dos cálculos, com saves fictícios    |
+| Arquivo             | Função                                                 |
+| ------------------- | ------------------------------------------------------ |
+| `index.html`        | Estrutura e textos da página                           |
+| `css/style.css`     | Aparência; as cores ficam em variáveis no `:root`      |
+| `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador     |
+| `js/crystal.js`     | Cristal de 400 facetas em SVG                          |
+| `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro |
+| `tests/`            | Testes do leitor, com saves fictícios                  |
 
 ## Como o save é lido
 
@@ -68,8 +66,7 @@ npm test
 
 ## Limites
 
-- O histórico fica no `localStorage`, só naquele navegador. O total vem sempre do save.
-- O ritmo supõe que todos os saves são da mesma campanha. Remova os outros no botão ×.
+- O site lembra só o último save aberto, no `localStorage` daquele navegador.
 - Feito para os saves do Steam. PlayStation e Xbox não foram testados.
 - Uma atualização do jogo pode mudar o formato do save.
 

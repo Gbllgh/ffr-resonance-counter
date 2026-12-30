@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { readSave } = require("../js/save-reader.js");
+const { readSave, latest } = require("../js/save-reader.js");
 const { fakeSave } = require("./fake-save.js");
 
 const asFile = (bytes) => new File([bytes], "GameSaveData1.sav", { lastModified: 5 });
@@ -33,4 +33,11 @@ test("recusa arquivo alterado", async () => {
 
 test("recusa save sem os dados do jogador", async () => {
   await assert.rejects(readSave(asFile(fakeSave({ player: false }))), /dados do jogador/);
+});
+
+test("entre vários saves, vale o de data mais recente", () => {
+  const older = { res: 380, saved: 10 };
+  const newer = { res: 390, saved: 20 };
+  assert.equal(latest([newer, older]), newer);
+  assert.equal(latest([]), null);
 });

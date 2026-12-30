@@ -174,82 +174,6 @@ button:hover {
   }
 }
 
-/* Ritmo entre saves */
-#hist {
-  background: var(--deep);
-}
-#hist .in {
-  display: grid;
-  gap: 22px;
-}
-.facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px 56px;
-}
-.facts b {
-  display: block;
-  font:
-    400 36px/1.1 Marcellus,
-    Georgia,
-    serif;
-}
-.facts span {
-  color: var(--soft);
-  font-size: 15px;
-}
-#rows {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-#rows li {
-  display: grid;
-  grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 96px 44px;
-  gap: 14px;
-  align-items: center;
-  border-top: 1px solid var(--line);
-  padding: 8px 0;
-}
-#rows small {
-  display: block;
-  color: var(--soft);
-  font-size: 14px;
-}
-.bar {
-  height: 14px;
-  background: #0c383c;
-}
-.bar i {
-  display: block;
-  height: 100%;
-  background: var(--ice);
-}
-#rows .v {
-  font-weight: 600;
-  text-align: right;
-}
-#rows .v small {
-  color: var(--hot);
-  font-weight: 400;
-}
-#rows button {
-  padding: 0;
-  width: 44px;
-  border-color: transparent;
-  font-size: 20px;
-  color: var(--soft);
-}
-@media (max-width: 560px) {
-  #rows li {
-    grid-template-columns: minmax(0, 1fr) 80px 44px;
-  }
-  #rows .bar {
-    grid-column: 1/-1;
-    grid-row: 2;
-  }
-}
-
 /* Instruções e rodapé */
 .how {
   display: grid;
@@ -276,12 +200,6 @@ footer {
   border-top: 1px solid var(--line);
   color: var(--soft);
   font-size: 14px;
-}
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
 }
 .nowrap {
   white-space: nowrap;

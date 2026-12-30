@@ -1,18 +1,12 @@
-// Tela: contador, ritmo e histórico. Usa SaveReader, Stats e Crystal.
+// Tela: contador e mensagens. Usa SaveReader e Crystal.
 (() => {
   const GOAL = 400;
-  // Mudar a chave ou os campos salvos apaga o histórico de quem já usa o site.
   const STORAGE_KEY = "ffr-resonance-v1";
   const $ = (id) => document.getElementById(id);
 
-  let saves = loadHistory();
-  let undoSaves = null;
-
   // Formatação
 
-  const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => `&#${char.charCodeAt()};`);
-  const formatNumber = (value, digits = 0) =>
-    value.toLocaleString("pt-BR", { maximumFractionDigits: digits });
+  const formatNumber = (value) => value.toLocaleString("pt-BR");
 
   function formatHours(seconds) {
     const minutes = Math.round(seconds / 60);
@@ -32,25 +26,24 @@
     return slot ? `Slot ${slot}` : "Autosave";
   }
 
-  // Histórico
+  // Último save aberto, lembrado entre visitas
 
-  function loadHistory() {
+  function loadSave() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      // A primeira versão guardava uma lista de saves.
+      return Array.isArray(stored) ? SaveReader.latest(stored) : stored;
     } catch {
-      return [];
+      return null;
     }
   }
 
-  function setHistory(next, { undoable = false } = {}) {
-    undoSaves = undoable ? saves : null;
-    saves = next;
+  function storeSave(save) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saves));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
     } catch {
-      // Sem armazenamento, o histórico vale só até fechar a página.
+      // Sem armazenamento, o total vale só até fechar a página.
     }
-    render();
   }
 
   // Desenho
@@ -62,7 +55,7 @@
     return left === 1 ? "Falta 1 Resonance." : `Faltam ${formatNumber(left)} Resonances.`;
   }
 
-  function renderCounter(current) {
+  function render(current) {
     const count = current ? current.res : 0;
     Crystal.paint($("crystal"), Math.min(count, GOAL));
     $("n").textContent = current ? formatNumber(count) : "–";
@@ -73,73 +66,27 @@
       : "";
   }
 
-  function renderPace(current) {
-    const pace = Stats.pace(saves);
-    if (!pace) {
-      const hint = saves.length
-        ? "Abra outro save, mais antigo ou mais novo, para calcular o ritmo."
-        : "Histórico vazio.";
-      $("facts").innerHTML = `<p class="muted">${hint}</p>`;
-      return;
-    }
-    const facts = [[formatNumber(pace, 1), "Resonances por hora de jogo"]];
-    if (current.res < GOAL) {
-      const seconds = ((GOAL - current.res) / pace) * 3600;
-      facts.push([formatHours(seconds), `de jogo até ${GOAL}, nesse ritmo`]);
-    }
-    $("facts").innerHTML = facts
-      .map(([value, label]) => `<div><b>${value}</b><span>${label}</span></div>`)
-      .join("");
-  }
-
-  function rowHtml(save, previous) {
-    const name = escapeHtml(slotName(save.file));
-    const date = formatDate(save.saved);
-    const gain = previous ? save.res - previous.res : 0;
-    const width = Math.min(100, (save.res / GOAL) * 100);
-    return `<li>
-      <div>${name}<small>${date}, ${formatHours(save.play)}</small></div>
-      <div class="bar"><i style="width:${width}%"></i></div>
-      <div class="v">${formatNumber(save.res)}${gain > 0 ? `<small>+${formatNumber(gain)}</small>` : ""}</div>
-      <button data-index="${saves.indexOf(save)}" aria-label="Remover ${name} de ${date}">×</button>
-    </li>`;
-  }
-
-  function renderHistory() {
-    const ordered = Stats.byPlayTime(saves);
-    $("hist").hidden = !saves.length && !undoSaves;
-    $("undo").hidden = !undoSaves;
-    $("clear").hidden = !saves.length;
-    $("rows").innerHTML = ordered
-      .map((save, i) => rowHtml(save, ordered[i - 1]))
-      .reverse()
-      .join("");
-  }
-
-  function render() {
-    const current = Stats.latest(saves);
-    renderCounter(current);
-    renderPace(current);
-    renderHistory();
-  }
-
   // Ações
 
   async function openFiles(files) {
     const messages = [];
-    let next = saves;
+    const saves = [];
     for (const file of files) {
       try {
         const save = await SaveReader.readSave(file);
         if (!save.known) messages.push(`${file.name}: o save não traz o contador, então mostro 0.`);
-        next = Stats.merge(next, save);
+        saves.push(save);
       } catch (error) {
         messages.push(`${file.name}: ${error.message}`);
       }
     }
     $("msg").hidden = !messages.length;
     $("msg").textContent = messages.join("\n");
-    setHistory(next);
+
+    const save = SaveReader.latest(saves);
+    if (!save) return; // mantém na tela o último save válido
+    storeSave(save);
+    render(save);
   }
 
   async function copyPath({ currentTarget: button }) {
@@ -170,19 +117,8 @@
     $("drop").classList.remove("over");
     openFiles([...event.dataTransfer.files]);
   });
-  $("rows").addEventListener("click", ({ target }) => {
-    const button = target.closest("button");
-    if (!button) return;
-    const index = Number(button.dataset.index);
-    setHistory(
-      saves.filter((_, i) => i !== index),
-      { undoable: true },
-    );
-  });
-  $("clear").addEventListener("click", () => setHistory([], { undoable: true }));
-  $("undo").addEventListener("click", () => setHistory(undoSaves));
   $("copy").addEventListener("click", copyPath);
 
   Crystal.mount($("crystal"));
-  render();
+  render(loadSave());
 })();

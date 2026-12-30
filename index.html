@@ -14,7 +14,6 @@
     />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/save-reader.js" defer></script>
-    <script src="js/stats.js" defer></script>
     <script src="js/crystal.js" defer></script>
     <script src="js/app.js" defer></script>
   </head>
@@ -34,8 +33,8 @@
                 >Abrir save<input type="file" id="save-input" accept=".sav" multiple
               /></label>
               <p class="muted">
-                Ou arraste os arquivos GameSaveData até aqui. Pode abrir vários de uma vez. Eles são lidos no
-                seu navegador, sem envio e sem alteração.
+                Ou arraste os arquivos GameSaveData até aqui. Se abrir vários, vale o mais recente. Eles são
+                lidos no seu navegador, sem envio e sem alteração.
               </p>
               <p id="msg" role="alert" hidden></p>
             </div>
@@ -46,18 +45,6 @@
             role="img"
             aria-label="Cristal de 400 facetas, uma para cada Resonance"
           ></svg>
-        </div>
-      </section>
-
-      <section class="band" id="hist" hidden>
-        <div class="in">
-          <h2>Seu ritmo entre saves</h2>
-          <div class="facts" id="facts"></div>
-          <ul id="rows"></ul>
-          <div class="actions">
-            <button id="undo" hidden>Desfazer</button><button id="clear">Limpar histórico</button>
-            <p class="muted">O histórico fica só neste navegador. O total vem sempre do save.</p>
-          </div>
         </div>
       </section>
 

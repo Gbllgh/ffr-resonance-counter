@@ -131,7 +131,7 @@ const SaveReader = (() => {
   }
 
   /**
-   * Lê um File e devolve o resumo que a tela usa e guarda no histórico:
+   * Lê um File e devolve o resumo que a tela usa e guarda no navegador:
    * res = Resonances, stag = staggers, play = segundos de jogo, saved = data em ms.
    * O jogo pode omitir campos que ainda valem zero; `known` diz se o contador veio no save.
    */
@@ -154,7 +154,12 @@ const SaveReader = (() => {
     };
   }
 
-  return { readSave };
+  /** Save com a data mais recente, ou null se a lista estiver vazia. */
+  function latest(saves) {
+    return saves.reduce((best, save) => (!best || save.saved > best.saved ? save : best), null);
+  }
+
+  return { readSave, latest };
 })();
 
 if (typeof module !== "undefined") module.exports = SaveReader;
