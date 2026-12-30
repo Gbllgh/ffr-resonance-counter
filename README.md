@@ -1,79 +1,77 @@
-# Contador de Resonances
+# Resonance Counter
 
-Mostra quantas Resonances você já usou em **Final Fantasy Resonance** (Steam) e quantas faltam para o achievement _Resonance Rapid Fire_, que pede 400. O jogo não exibe esse número, mas grava no save. O site lê o arquivo e mostra.
+**English** | [Português](README.pt-BR.md)
 
-| 362 de 400                                                            | 397 de 400                                                      | 400 de 400                                                                            |
-| --------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| ![Contador em 362, com o topo do cristal vazio](img/contador-362.png) | ![Contador em 397, faltando 3 Resonances](img/contador-397.png) | ![Contador em 400, com o cristal cheio e a conquista alcançada](img/contador-400.png) |
+Shows how many Resonances you have used in **Final Fantasy Resonance** (Steam) and how many are left for the _Resonance Rapid Fire_ achievement, which asks for 400. The game does not display this number, but it does store it in the save. The site reads the file and shows it.
 
-_Os três momentos vêm de saves reais, até a conquista ser liberada._
+- Reads the save in your own browser, without uploading or changing the file.
+- Fills a crystal of 400 facets as the total goes up.
+- Also shows staggers, which have an achievement for 1,000.
+- Available in English and Portuguese. It starts in your browser's language, and the PT/EN button switches it.
 
-- Lê o save no próprio navegador, sem enviar nem alterar o arquivo.
-- Preenche um cristal de 400 facetas conforme o total sobe.
-- Mostra também os staggers, que têm um achievement de 1.000.
+## How to use
 
-## Como usar
+1. Open `index.html` in your browser.
+2. In your file explorer, paste `%LOCALAPPDATA%\FFRS\Steam` and open the folder named after your account number.
+3. Drag a `GameSaveData` file onto the page, or click **Open save**. One file at a time. `GameSaveData0.sav` is the autosave.
 
-1. Abra o `index.html` no navegador.
-2. No explorador de arquivos, cole `%LOCALAPPDATA%\FFRS\Steam` e entre na pasta com o número da sua conta.
-3. Arraste um arquivo `GameSaveData` para a página, ou clique em **Abrir save**. É um arquivo por vez. O `GameSaveData0.sav` é o autosave.
+The number only changes after you save in the game and open the file again.
 
-O número só muda depois de salvar no jogo e abrir o arquivo de novo.
+## Structure
 
-## Estrutura
+Plain HTML, CSS and JavaScript, with no build step and nothing to install.
 
-HTML, CSS e JavaScript puros, sem build e sem dependências para instalar.
+| File                | Purpose                                                              |
+| ------------------- | -------------------------------------------------------------------- |
+| `index.html`        | Page structure                                                       |
+| `css/style.css`     | Appearance; colors are variables in `:root`                          |
+| `css/vt323.woff2`   | VT323 font, kept in the project, with its license beside it          |
+| `js/i18n.js`        | Site texts in Portuguese and English                                 |
+| `js/save-reader.js` | Decrypts the save and extracts the player data                       |
+| `js/crystal.js`     | SVG crystal with 400 facets, one per Resonance                       |
+| `js/app.js`         | Connects everything to the page: buttons, counter and error messages |
 
-| Arquivo             | Função                                                  |
-| ------------------- | ------------------------------------------------------- |
-| `index.html`        | Estrutura e textos da página                            |
-| `css/style.css`     | Aparência; as cores ficam em variáveis no `:root`       |
-| `css/vt323.woff2`   | Fonte VT323, guardada no projeto, com a licença ao lado |
-| `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador      |
-| `js/crystal.js`     | Cristal em SVG com 400 facetas, uma por Resonance       |
-| `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro  |
+## How the save is read
 
-## Como o save é lido
+The `.sav` file has a 32-byte header, followed by an Unreal Engine 5 save (GVAS) encrypted with AES-256-ECB.
 
-O `.sav` tem um cabeçalho de 32 bytes, seguido de um save da Unreal Engine 5 (GVAS) criptografado com AES-256-ECB.
+| Bytes      | Content                     |
+| ---------- | --------------------------- |
+| 0 to 3     | `SVHD` signature            |
+| 4 to 7     | Container version           |
+| 8 to 27    | SHA-1 of the encrypted data |
+| 28 to 31   | Zeros                       |
+| 32 onwards | Encrypted data              |
 
-| Bytes        | Conteúdo                       |
-| ------------ | ------------------------------ |
-| 0 a 3        | Assinatura `SVHD`              |
-| 4 a 7        | Versão do contêiner            |
-| 8 a 27       | SHA-1 dos dados criptografados |
-| 28 a 31      | Zeros                          |
-| 32 em diante | Dados criptografados           |
+1. The reader checks the signature, the size and the SHA-1.
+2. It decrypts the data with Web Crypto. Since Web Crypto only offers CBC, the code undoes the XOR between blocks to get the ECB result.
+3. It skips properties by their declared size until it finds the `Player` block.
+4. It reads the fields below.
 
-1. O leitor confere a assinatura, o tamanho e o SHA-1.
-2. Descriptografa com a Web Crypto. Como ela só oferece CBC, o código desfaz o XOR entre os blocos para chegar ao resultado do ECB.
-3. Pula as propriedades pelo tamanho declarado até achar o bloco `Player`.
-4. Lê os campos abaixo.
+| Field             | Meaning                   |
+| ----------------- | ------------------------- |
+| `finishblowCount` | Resonances used           |
+| `breakCount`      | Staggers                  |
+| `PlayTime`        | Playtime, in seconds      |
+| `SavedDateTime`   | Date and time of the save |
 
-| Campo             | Significado                |
-| ----------------- | -------------------------- |
-| `finishblowCount` | Resonances usadas          |
-| `breakCount`      | Staggers                   |
-| `PlayTime`        | Tempo de jogo, em segundos |
-| `SavedDateTime`   | Data e hora do save        |
+`finishblowCount` was checked in the game in December 2026: it went up by 1 for each saved Resonance, from 375 to 400, when the achievement unlocked.
 
-O `finishblowCount` foi conferido no jogo em dezembro de 2026: subiu 1 a cada Resonance salva, de 375 até 400, quando a conquista foi liberada.
+## Privacy
 
-## Privacidade
+- The save is read in the user's browser and is not sent to anyone.
+- The browser stores only the file name, the total, the staggers, the playtime and the date of the last save opened, plus the chosen language. There are no cookies.
+- The site loads nothing from outside. A rule in `index.html` (Content Security Policy) blocks the page's code from sending data.
+- Do not publish your `.sav` file.
 
-- O save é lido no navegador de quem usa e não é enviado a ninguém.
-- O navegador guarda só o nome do arquivo, o total, os staggers, o tempo de jogo e a data do último save aberto. Não há cookies.
-- O site não carrega nada de fora. Uma regra no `index.html` (Content Security Policy) bloqueia envios de dados pelo código da página.
-- Não publique seu arquivo `.sav`.
+## Limits
 
-## Limites
+- The site remembers only the last save opened, in that browser's `localStorage`.
+- Made for Steam saves. PlayStation and Xbox were not tested.
+- A game update may change the save format.
 
-- O site lembra só o último save aberto, no `localStorage` daquele navegador.
-- Feito para os saves do Steam. PlayStation e Xbox não foram testados.
-- Uma atualização do jogo pode mudar o formato do save.
+## Credits
 
-## Créditos
+This site was only possible thanks to [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) and [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), which show how to read the game's save.
 
-Este site só foi possível graças aos projetos [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) e [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), que mostram como ler o save do jogo.
-
-Projeto de fã, sem ligação com a Square Enix.
+Fan project, not affiliated with Square Enix.

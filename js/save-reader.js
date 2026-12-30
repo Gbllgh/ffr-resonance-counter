@@ -1,4 +1,5 @@
 // Leitor do save de Final Fantasy Resonance (Steam).
+// Os erros levam a chave da mensagem em i18n.js.
 // Arquivo: cabeçalho SVHD (32 bytes) + AES-256-ECB + GVAS (Unreal Engine 5.5+).
 const SaveReader = (() => {
   // Chave do próprio jogo, igual para todos, já publicada pelos projetos citados no README.
@@ -14,14 +15,14 @@ const SaveReader = (() => {
   async function decrypt(buffer) {
     const file = new Uint8Array(buffer);
     if (String.fromCharCode(...file.subarray(0, 4)) !== "SVHD") {
-      throw new Error("não é um save do Final Fantasy Resonance.");
+      throw new Error("notSave");
     }
     const body = file.slice(HEADER_SIZE);
-    if (!body.length || body.length % BLOCK) throw new Error("o arquivo está incompleto.");
+    if (!body.length || body.length % BLOCK) throw new Error("incomplete");
 
     const sha1 = new Uint8Array(await crypto.subtle.digest("SHA-1", body));
     if (sha1.some((byte, i) => byte !== file[SHA1_OFFSET + i])) {
-      throw new Error("o arquivo está corrompido ou foi copiado durante o salvamento. Tente de novo.");
+      throw new Error("corrupted");
     }
     return decryptEcb(body);
   }
@@ -119,7 +120,7 @@ const SaveReader = (() => {
       cursor.at = property.end;
       property = cursor.property();
     }
-    if (!property) throw new Error("não encontrei os dados do jogador.");
+    if (!property) throw new Error("noPlayer");
 
     const player = {};
     while ((property = cursor.property())) {
@@ -142,7 +143,7 @@ const SaveReader = (() => {
       player = readPlayer(plain);
     } catch (error) {
       if (!(error instanceof RangeError)) throw error;
-      throw new Error("formato diferente do esperado. O jogo pode ter mudado com uma atualização.");
+      throw new Error("badFormat");
     }
     return {
       file: file.name,

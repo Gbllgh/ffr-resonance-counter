@@ -1,12 +1,17 @@
-// Tela: contador e mensagens. Usa SaveReader e Crystal.
+// Tela: contador, mensagens e idioma. Usa I18n, SaveReader e Crystal.
 (() => {
   const GOAL = 400;
+  const STAGGER_GOAL = 1000;
   const STORAGE_KEY = "ffr-resonance-v1";
+  const { t } = I18n;
   const $ = (id) => document.getElementById(id);
+
+  let current = null;
+  let message = null;
 
   // Formatação
 
-  const formatNumber = (value) => value.toLocaleString("pt-BR");
+  const formatNumber = (value) => value.toLocaleString(t("locale"));
 
   function formatHours(seconds) {
     const minutes = Math.round(seconds / 60);
@@ -15,8 +20,9 @@
 
   // O save guarda a hora local; UTC aqui evita converter de novo.
   function formatDate(ms) {
-    const options = { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" };
-    return new Date(ms).toLocaleString("pt-BR", { timeZone: "UTC", ...options });
+    const month = t("locale") === "pt-BR" ? "2-digit" : "short";
+    const options = { day: "2-digit", month, hour: "2-digit", minute: "2-digit", hourCycle: "h23" };
+    return new Date(ms).toLocaleString(t("locale"), { timeZone: "UTC", ...options });
   }
 
   function slotName(fileName) {
@@ -48,57 +54,66 @@
 
   // Desenho
 
-  function remainingText(current) {
-    if (!current) return "";
-    const left = GOAL - current.res;
-    if (left <= 0) return "Conquista alcançada!";
-    return left === 1 ? "Falta 1 Resonance." : `Faltam ${formatNumber(left)} Resonances.`;
+  function remainingText(count) {
+    const left = GOAL - count;
+    if (left <= 0) return t("done");
+    return left === 1 ? t("remainingOne") : t("remaining", { count: formatNumber(left) });
   }
 
-  function render(current, options) {
-    const count = current ? current.res : 0;
-    Crystal.paint($("crystal"), Math.min(count, GOAL), options);
+  function renderTexts() {
     $("total").hidden = !current;
-    $("n").textContent = current ? formatNumber(count) : "–";
-    $("left").textContent = remainingText(current);
-    $("meta").textContent = current
-      ? `${slotName(current.file)}, salvo em ${formatDate(current.saved)}, ` +
-        `com ${formatHours(current.play)} de jogo. Staggers: ${formatNumber(current.stag)} de 1.000.`
-      : "";
+    if (current) {
+      $("n").textContent = formatNumber(current.res);
+      $("left").textContent = remainingText(current.res);
+      $("meta").textContent = t("details", {
+        slot: slotName(current.file),
+        date: formatDate(current.saved),
+        hours: formatHours(current.play),
+        staggers: formatNumber(current.stag),
+        goal: formatNumber(STAGGER_GOAL),
+      });
+    }
+    $("msg").hidden = !message;
+    $("msg").textContent = message ? t(message.key, message.values) : "";
+  }
+
+  function show(save, options) {
+    current = save;
+    Crystal.paint($("crystal"), Math.min(save ? save.res : 0, GOAL), options);
+    renderTexts();
   }
 
   // Ações
 
-  function showMessage(text) {
-    $("msg").hidden = !text;
-    $("msg").textContent = text;
+  function showMessage(key, values) {
+    message = key ? { key, values } : null;
+    renderTexts();
   }
 
   async function openFile(files) {
     if (!files.length) return;
-    if (files.length > 1) return showMessage("Abra um arquivo de save por vez.");
+    if (files.length > 1) return showMessage("oneFile");
     const [file] = files;
     try {
       const save = await SaveReader.readSave(file);
-      showMessage(save.known ? "" : `${file.name}: o save não traz o contador, então mostro 0.`);
+      showMessage(save.known ? null : "noCounter", { file: file.name });
       storeSave(save);
-      render(save);
+      show(save);
     } catch (error) {
       // O último save válido continua na tela.
-      showMessage(`${file.name}: ${error.message}`);
+      showMessage(error.message, { file: file.name });
     }
   }
 
   async function copyPath({ currentTarget: button }) {
-    const label = "Copiar";
     try {
       await navigator.clipboard.writeText($("path").textContent);
-      button.textContent = "Copiado";
+      button.textContent = t("copied");
     } catch {
       getSelection().selectAllChildren($("path"));
-      button.textContent = "Use Ctrl+C";
+      button.textContent = t("copyManually");
     }
-    setTimeout(() => (button.textContent = label), 2000);
+    setTimeout(() => (button.textContent = t("copy")), 2000);
   }
 
   $("save-input").addEventListener("change", async ({ target }) => {
@@ -119,6 +134,14 @@
   });
   $("copy").addEventListener("click", copyPath);
 
+  document.querySelectorAll("[data-lang]").forEach((button) => {
+    button.addEventListener("click", () => {
+      I18n.setLanguage(button.dataset.lang);
+      renderTexts();
+    });
+  });
+
+  I18n.apply();
   Crystal.mount($("crystal"));
-  render(loadSave(), { animate: false }); // ao voltar ao site, mostra o total direto
+  show(loadSave(), { animate: false }); // ao voltar ao site, mostra o total direto
 })();

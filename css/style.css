@@ -63,6 +63,7 @@ main {
 
 /* Janela azul com moldura clara, como nos RPGs de 16 bits */
 .window {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(20px, 5vw, 64px);
@@ -76,6 +77,25 @@ main {
 .side {
   display: grid;
   gap: 28px;
+}
+
+/* Idioma */
+.langs {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  display: flex;
+}
+.langs button {
+  min-width: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--soft);
+}
+.langs button[aria-pressed="true"] {
+  background: var(--well);
+  color: var(--ink);
 }
 
 /* Total */
@@ -197,6 +217,7 @@ footer {
 
 @media (max-width: 680px) {
   .window {
+    padding-top: 64px;
     grid-template-columns: minmax(0, 1fr);
   }
   #crystal {
