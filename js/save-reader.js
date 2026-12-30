@@ -156,5 +156,3 @@ const SaveReader = (() => {
 
   return { readSave };
 })();
-
-if (typeof module !== "undefined") module.exports = SaveReader;

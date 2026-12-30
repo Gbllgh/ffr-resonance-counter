@@ -2,10 +2,6 @@
 
 Mostra quantas Resonances você já usou em **Final Fantasy Resonance** (Steam) e quantas faltam para o achievement _Resonance Rapid Fire_, que pede 400. O jogo não exibe esse número, mas grava no save. O site lê o arquivo e mostra.
 
-![Contador com 163 de 400 Resonances](docs/preview.png)
-
-_A imagem usa um save fictício._
-
 - Lê o save no próprio navegador, sem enviar nem alterar o arquivo.
 - Preenche um cristal de 400 facetas conforme o total sobe.
 - Mostra também os staggers, que têm um achievement de 1.000.
@@ -29,7 +25,6 @@ HTML, CSS e JavaScript puros, sem build e sem dependências para instalar.
 | `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador     |
 | `js/crystal.js`     | Cristal em SVG com 400 facetas, uma por Resonance      |
 | `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro |
-| `tests/`            | Testes do leitor, com saves fictícios                  |
 
 ## Como o save é lido
 
@@ -57,14 +52,6 @@ O `.sav` tem um cabeçalho de 32 bytes, seguido de um save da Unreal Engine 5 (G
 
 O `finishblowCount` foi conferido no jogo em dezembro de 2026: subiu 1 a cada Resonance salva, de 375 até 400, quando a conquista foi liberada.
 
-## Testes
-
-Precisa do Node.js 20 ou mais novo.
-
-```sh
-npm test
-```
-
 ## Limites
 
 - O site lembra só o último save aberto, no `localStorage` daquele navegador.
@@ -73,6 +60,6 @@ npm test
 
 ## Créditos
 
-O formato do save foi documentado pela comunidade em [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) e [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor).
+Este site só foi possível graças aos projetos [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) e [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), que mostram como ler o save do jogo.
 
 Projeto de fã, sem ligação com a Square Enix.
