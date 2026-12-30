@@ -7,11 +7,11 @@ const Crystal = (() => {
   const HALF_HEIGHT = 15;
   const MARKS = [100, 200, 300, 400];
   const LIT = {
-    left: ["#d9fff8", "#b5f7ec", "#8df0e2"],
-    right: ["#5fd3c9", "#45bdb5", "#35a59f"],
+    left: ["#f2fbff", "#cdeeff", "#a5dcff"],
+    right: ["#7cbcf4", "#62a4e6", "#4e8fd6"],
   };
-  const UNLIT = { left: "#10454a", right: "#0c3a3f" };
-  const LAST = "#ff7d8c";
+  const UNLIT = { left: "#1a2570", right: "#141c5c" };
+  const LAST = "#ffd978";
 
   const facets = [];
   for (let col = 0; col < SIDE; col++) {

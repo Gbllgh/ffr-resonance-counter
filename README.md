@@ -7,6 +7,7 @@ Mostra quantas Resonances você já usou em **Final Fantasy Resonance** (Steam) 
 _A imagem usa um save fictício._
 
 - Lê o save no próprio navegador, sem enviar nem alterar o arquivo.
+- Preenche um cristal de 400 facetas conforme o total sobe.
 - Mostra também os staggers, que têm um achievement de 1.000.
 
 ## Como usar
@@ -26,7 +27,7 @@ HTML, CSS e JavaScript puros, sem build e sem dependências para instalar.
 | `index.html`        | Estrutura e textos da página                           |
 | `css/style.css`     | Aparência; as cores ficam em variáveis no `:root`      |
 | `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador     |
-| `js/crystal.js`     | Cristal de 400 facetas em SVG                          |
+| `js/crystal.js`     | Cristal em SVG com 400 facetas, uma por Resonance      |
 | `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro |
 | `tests/`            | Testes do leitor, com saves fictícios                  |
 

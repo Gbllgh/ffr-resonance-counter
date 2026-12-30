@@ -1,12 +1,15 @@
 /* Base */
 :root {
-  --bg: #062a2e;
-  --deep: #041c1f;
-  --line: #1f5257;
-  --ink: #eefaf7;
-  --soft: #a9cfcb;
-  --ice: #8df0e2;
-  --hot: #ff7d8c;
+  --night: #090922;
+  --well: #0a0e44;
+  --window-top: #3a55c6;
+  --window-mid: #1b2784;
+  --window-low: #0c1250;
+  --frame: #eef1ff;
+  --ink: #ffffff;
+  --soft: #c3cdf6;
+  --gold: #ffd978;
+  --alert: #ffb0a4;
 }
 * {
   box-sizing: border-box;
@@ -14,140 +17,97 @@
 }
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--night);
   color: var(--ink);
-  font:
-    16px/1.55 Figtree,
-    system-ui,
-    sans-serif;
   color-scheme: dark;
+  font:
+    22px/1.25 VT323,
+    "Courier New",
+    monospace;
+  font-variant-ligatures: none;
   overflow-x: clip;
 }
-.band {
-  padding: clamp(24px, 4vw, 56px) max(5vw, 16px);
-}
-.in {
-  max-width: 1120px;
-  margin: auto;
-}
 h1,
-h2,
-.big {
-  font-family: Marcellus, Georgia, serif;
-  font-weight: 400;
-  line-height: 1.05;
+p {
   margin: 0;
 }
 h1 {
-  font-size: clamp(30px, 4.4vw, 44px);
-}
-h2 {
-  font-size: 28px;
-}
-p {
-  margin: 0;
-  max-width: 62ch;
+  font-size: clamp(32px, 4.4vw, 44px);
+  font-weight: 400;
+  line-height: 1;
 }
 a {
-  color: var(--ice);
+  color: inherit;
 }
-button,
-.pick {
-  font:
-    600 16px Figtree,
-    system-ui,
-    sans-serif;
-  min-height: 44px;
-  padding: 10px 18px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-button:hover {
-  border-color: var(--ice);
-}
-:focus-visible,
-.pick:focus-within {
-  outline: 3px solid var(--hot);
-  outline-offset: 2px;
+.muted {
+  color: var(--soft);
 }
 [hidden] {
   display: none !important;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+:focus-visible,
+.pick:focus-within {
+  outline: 3px solid var(--frame);
+  outline-offset: 4px;
+}
+main {
+  width: min(1040px, 100% - 32px);
+  margin-inline: auto;
+  padding-block: clamp(16px, 4vw, 48px) 28px;
 }
 
-/* Contador e cristal */
-.top {
+/* Janela azul com moldura clara, como nos RPGs de 16 bits */
+.window {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(20px, 5vw, 72px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 64px);
   align-items: center;
+  padding: clamp(20px, 4vw, 44px);
+  background: linear-gradient(var(--window-top), var(--window-mid) 55%, var(--window-low));
+  border: 3px solid var(--frame);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 2px #6f80cc;
 }
 .side {
   display: grid;
-  gap: 20px;
+  gap: 28px;
 }
+
+/* Total */
 .big {
-  font-size: clamp(84px, 14vw, 168px);
-  line-height: 0.9;
-  padding-bottom: 0.14em; /* espaço para os algarismos que descem da linha */
+  font-size: clamp(120px, 16vw, 184px);
+  line-height: 0.72;
+  margin-bottom: 18px;
 }
 .big small {
   font-size: 0.28em;
   color: var(--soft);
-  margin-left: 0.15em;
+  margin-left: 0.3em;
 }
 #left {
-  font-size: 20px;
-  font-weight: 600;
+  font-size: 30px;
 }
-#crystal {
-  display: block;
-  width: 100%;
-  max-height: 74vh;
-}
-#crystal polygon {
-  stroke: var(--bg);
-  stroke-width: 1.2;
-  transition: fill 0.5s;
-}
-#crystal text {
-  fill: var(--soft);
-  font:
-    15px Figtree,
-    sans-serif;
-}
-#crystal line {
-  stroke: var(--line);
-}
+
+/* Abrir save: a ação principal da página */
 #drop {
-  border: 2px dashed var(--line);
-  border-radius: 6px;
-  padding: 20px;
   display: grid;
-  gap: 14px;
-  justify-items: start;
-  background: var(--deep);
-}
-#drop.over {
-  border-color: var(--ice);
+  gap: 8px;
+  text-align: center;
 }
 .pick {
-  display: inline-flex;
-  align-items: center;
-  background: var(--ice);
-  color: #042023;
-  border-color: var(--ice);
   position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 84px;
+  background: var(--gold);
+  color: #1a1440;
+  border-radius: 6px;
+  font-size: 44px;
+  line-height: 1;
+}
+.pick:hover,
+.over .pick {
+  background: #fff0c0;
 }
 .pick input {
   position: absolute;
@@ -158,52 +118,76 @@ button:hover {
   font-size: 16px;
 }
 #msg {
-  color: var(--hot);
+  color: var(--alert);
+  text-align: left;
   white-space: pre-line;
 }
-.muted {
-  color: var(--soft);
-  font-size: 15px;
+
+/* Caminho do save */
+.where {
+  display: grid;
+  gap: 10px;
 }
-@media (max-width: 640px) {
-  .top {
+.path {
+  display: flex;
+  background: var(--well);
+  border-radius: 6px;
+}
+code {
+  flex: 1;
+  align-self: center;
+  padding: 8px 14px;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+button {
+  min-height: 44px;
+  padding: 4px 16px;
+  border: 0;
+  border-left: 2px solid var(--window-mid);
+  border-radius: 0 6px 6px 0;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  color: var(--ink);
+}
+
+/* Cristal */
+#crystal {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+}
+#crystal polygon {
+  stroke: #0f1660;
+  stroke-width: 1.2;
+}
+#crystal text {
+  fill: var(--soft);
+  font:
+    24px VT323,
+    monospace;
+}
+#crystal line {
+  stroke: #5668bc;
+}
+
+footer {
+  display: grid;
+  gap: 10px;
+  padding: 24px 4px 0;
+  color: var(--soft);
+  font-size: 20px;
+}
+
+@media (max-width: 680px) {
+  .window {
     grid-template-columns: minmax(0, 1fr);
   }
   #crystal {
-    max-height: 50vh;
+    max-height: 380px;
   }
-}
-
-/* Instruções e rodapé */
-.how {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: 32px 56px;
-}
-.how div {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  justify-items: start;
-}
-code {
-  font:
-    15px/1.5 ui-monospace,
-    Consolas,
-    monospace;
-  background: var(--deep);
-  padding: 8px 10px;
-  border-radius: 4px;
-  overflow-wrap: anywhere;
-}
-footer {
-  border-top: 1px solid var(--line);
-  color: var(--soft);
-  font-size: 14px;
-}
-.nowrap {
-  white-space: nowrap;
-}
-footer.band {
-  padding-block: 20px;
 }

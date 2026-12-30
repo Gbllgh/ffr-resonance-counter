@@ -8,10 +8,7 @@
       name="description"
       content="Veja quantas Resonances você já usou em Final Fantasy Resonance (Steam) e quantas faltam para o achievement de 400, lendo o seu save no navegador."
     />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Marcellus&display=swap"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap" />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/save-reader.js" defer></script>
     <script src="js/crystal.js" defer></script>
@@ -19,66 +16,49 @@
   </head>
   <body>
     <main>
-      <section class="band">
-        <div class="in top">
-          <div class="side">
-            <h1>Contador de Resonances</h1>
-            <div aria-live="polite">
-              <div class="big"><span id="n">–</span><small>/ 400</small></div>
-              <p id="left">Abra seu save para ver o total.</p>
-              <p class="muted" id="meta"></p>
-            </div>
-            <div id="drop">
-              <label class="pick"
-                >Abrir save<input type="file" id="save-input" accept=".sav" multiple
-              /></label>
-              <p class="muted">
-                Ou arraste os arquivos GameSaveData até aqui. Se abrir vários, vale o mais recente. Eles são
-                lidos no seu navegador, sem envio e sem alteração.
-              </p>
-              <p id="msg" role="alert" hidden></p>
+      <section class="window">
+        <div class="side">
+          <h1>Contador de Resonances</h1>
+
+          <div id="total" aria-live="polite" hidden>
+            <p class="big"><span id="n">–</span><small>/ 400</small></p>
+            <p id="left"></p>
+            <p class="muted" id="meta"></p>
+          </div>
+
+          <div id="drop">
+            <label class="pick">Abrir save<input type="file" id="save-input" accept=".sav" multiple /></label>
+            <p class="muted">ou arraste o arquivo GameSaveData até aqui</p>
+            <p id="msg" role="alert" hidden></p>
+          </div>
+
+          <div class="where">
+            <p>Na janela que abrir, cole este caminho e entre na pasta com o número da sua conta:</p>
+            <div class="path">
+              <code id="path">%LOCALAPPDATA%\FFRS\Steam</code><button id="copy">Copiar</button>
             </div>
           </div>
-          <svg
-            id="crystal"
-            viewBox="0 0 500 624"
-            role="img"
-            aria-label="Cristal de 400 facetas, uma para cada Resonance"
-          ></svg>
         </div>
+
+        <svg
+          id="crystal"
+          viewBox="0 0 500 624"
+          role="img"
+          aria-label="Cristal que se preenche conforme as Resonances usadas"
+        ></svg>
       </section>
 
-      <section class="band">
-        <div class="in how">
-          <div>
-            <h2>Onde está o save</h2>
-            <p>
-              No Steam para Windows, cole este caminho no campo de nome da janela “Abrir” e entre na pasta com
-              o número da sua conta.
-            </p>
-            <code id="path">%LOCALAPPDATA%\FFRS\Steam</code><button id="copy">Copiar caminho</button>
-            <p class="muted">GameSaveData0.sav é o autosave. Os demais são os slots manuais.</p>
-          </div>
-          <div>
-            <h2>Para o número subir</h2>
-            <p>
-              Salve no jogo e abra o arquivo de novo aqui. As Resonances feitas depois do último save ainda
-              não estão no arquivo.
-            </p>
-            <p>
-              A Resonance acontece quando todos os inimigos ficam em stagger no mesmo turno, por isso lutas
-              contra um inimigo só são as mais fáceis para acumular.
-            </p>
-          </div>
-        </div>
-      </section>
-      <footer class="band">
-        <div class="in">
-          Lê o campo <span class="nowrap">finishblowCount</span> do save. Formato documentado pela comunidade
-          em <a href="https://github.com/zabo-dev/ffr-save-tracker">ffr-save-tracker</a> e
+      <footer>
+        <p>
+          GameSaveData0 é o autosave; os outros são os slots manuais. Se abrir vários, vale o mais recente.
+          Para atualizar o número, salve no jogo e abra o arquivo de novo.
+        </p>
+        <p>
+          O save é lido no seu navegador, sem envio e sem alteração. Formato documentado por
+          <a href="https://github.com/zabo-dev/ffr-save-tracker">ffr-save-tracker</a> e
           <a href="https://github.com/jesus-seijas-sp/ffr-save-editor">ffr-save-editor</a>. Projeto de fã, sem
           ligação com a Square Enix.
-        </div>
+        </p>
       </footer>
     </main>
   </body>

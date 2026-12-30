@@ -49,15 +49,16 @@
   // Desenho
 
   function remainingText(current) {
-    if (!current) return "Abra seu save para ver o total.";
+    if (!current) return "";
     const left = GOAL - current.res;
-    if (left <= 0) return `Meta de ${GOAL} alcançada.`;
+    if (left <= 0) return `Meta de ${GOAL} alcançada!`;
     return left === 1 ? "Falta 1 Resonance." : `Faltam ${formatNumber(left)} Resonances.`;
   }
 
   function render(current) {
     const count = current ? current.res : 0;
     Crystal.paint($("crystal"), Math.min(count, GOAL));
+    $("total").hidden = !current;
     $("n").textContent = current ? formatNumber(count) : "–";
     $("left").textContent = remainingText(current);
     $("meta").textContent = current
@@ -90,13 +91,13 @@
   }
 
   async function copyPath({ currentTarget: button }) {
-    const label = "Copiar caminho";
+    const label = "Copiar";
     try {
       await navigator.clipboard.writeText($("path").textContent);
       button.textContent = "Copiado";
     } catch {
       getSelection().selectAllChildren($("path"));
-      button.textContent = "Selecionado, use Ctrl+C";
+      button.textContent = "Use Ctrl+C";
     }
     setTimeout(() => (button.textContent = label), 2000);
   }
