@@ -12,9 +12,8 @@ const Crystal = (() => {
   };
   const UNLIT = { left: "#1a2570", right: "#141c5c" };
   const LAST = "#ffd978";
-  // Intervalo entre uma faceta e a próxima, e tempo máximo da sequência inteira.
-  const MAX_STEP_MS = 90;
-  const TOTAL_MS = 1100;
+  // Tempo que a onda leva para percorrer o cristal inteiro.
+  const MAX_WAVE_MS = 1400;
 
   let shown = 0;
 
@@ -57,22 +56,25 @@ const Crystal = (() => {
     paint(svg, 0, { animate: false });
   }
 
+  // Inverso da curva suave (smoothstep): a onda parte devagar, acelera e chega devagar.
+  function easedDelay(progress, duration) {
+    const t = Math.min(1, Math.max(0, progress));
+    return Math.round((0.5 - Math.sin(Math.asin(1 - 2 * t) / 3)) * duration);
+  }
+
   /**
-   * Preenche as primeiras `count` facetas. Aqui só se marca o que mudou e a ordem;
-   * a animação em si está no CSS (.gain e .loss).
+   * Preenche as primeiras `count` facetas. Aqui só se define a cor final e o atraso
+   * de cada faceta; a passagem de uma cor para a outra é uma transição no CSS.
    */
   function paint(svg, count, { animate = true } = {}) {
     const change = Math.abs(count - shown);
-    const step = Math.min(MAX_STEP_MS, TOTAL_MS / Math.max(1, change));
+    const rising = count > shown;
+    const duration = change > 1 ? Math.min(MAX_WAVE_MS, 200 + change * 6) : 0;
+    svg.classList.toggle("still", !animate);
     svg.querySelectorAll("polygon").forEach((polygon, index) => {
-      const gained = animate && index >= shown && index < count;
-      const lost = animate && index >= count && index < shown;
       // Sobe a partir da última faceta cheia; desce a partir do topo.
-      const order = gained ? index - shown : shown - 1 - index;
-      polygon.style.setProperty("--was", polygon.getAttribute("fill"));
-      polygon.style.setProperty("--delay", gained || lost ? `${Math.round(order * step)}ms` : "0ms");
-      polygon.classList.toggle("gain", gained);
-      polygon.classList.toggle("loss", lost);
+      const order = rising ? index - shown + 1 : shown - 1 - index;
+      polygon.style.setProperty("--delay", `${easedDelay(order / Math.max(1, change), duration)}ms`);
       polygon.setAttribute("fill", colorOf(facets[index], index, count));
     });
     shown = count;
