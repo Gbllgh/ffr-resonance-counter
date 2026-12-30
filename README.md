@@ -80,6 +80,6 @@ The `.sav` file has a 32-byte header, followed by an Unreal Engine 5 save (GVAS)
 
 ## Credits
 
-This site was only possible thanks to [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) and [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), which show how to read the game's save.
+This site was only possible thanks to [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) and [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), which show how to read the game's save. The idea was inspired by [Tablet Shard Finder](https://heydavee.github.io/ffr-shard-finder/).
 
 Fan project, not affiliated with Square Enix.

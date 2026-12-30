@@ -80,6 +80,6 @@ O `finishblowCount` foi conferido no jogo em dezembro de 2026: subiu 1 a cada Re
 
 ## Créditos
 
-Este site só foi possível graças aos projetos [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) e [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), que mostram como ler o save do jogo.
+Este site só foi possível graças aos projetos [ffr-save-tracker](https://github.com/zabo-dev/ffr-save-tracker) e [ffr-save-editor](https://github.com/jesus-seijas-sp/ffr-save-editor), que mostram como ler o save do jogo. A ideia foi inspirada no [Tablet Shard Finder](https://heydavee.github.io/ffr-shard-finder/).
 
 Projeto de fã, sem ligação com a Square Enix.

@@ -25,7 +25,8 @@ const I18n = (() => {
         "O save é lido no seu navegador, sem envio e sem alteração. " +
         "Este site só foi possível graças aos projetos",
       creditsAnd: "e",
-      creditsEnd: ", que mostram como ler o save do jogo. Projeto de fã, sem ligação com a Square Enix.",
+      creditsInspired: ", que mostram como ler o save do jogo. A ideia foi inspirada no",
+      creditsEnd: ". Projeto de fã, sem ligação com a Square Enix.",
       oneFile: "Abra um arquivo de save por vez.",
       noCounter: "{file}: o save não traz o contador, então mostro 0.",
       notSave: "{file}: não é um save do Final Fantasy Resonance.",
@@ -56,7 +57,8 @@ const I18n = (() => {
         "Your save is read in your browser. It is never uploaded or changed. " +
         "This site was only possible thanks to",
       creditsAnd: "and",
-      creditsEnd: ", which show how to read the game's save. Fan project, not affiliated with Square Enix.",
+      creditsInspired: ", which show how to read the game's save. The idea was inspired by",
+      creditsEnd: ". Fan project, not affiliated with Square Enix.",
       oneFile: "Open one save file at a time.",
       noCounter: "{file}: this save has no counter, so 0 is shown.",
       notSave: "{file}: this is not a Final Fantasy Resonance save.",
