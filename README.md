@@ -1,6 +1,6 @@
 # Resonance Counter
 
-**English** | [Português](README.pt-BR.md)
+**English** | [Português](README.pt-BR.md) | [Español](README.es.md)
 
 **[Open the site](https://gbllgh.github.io/ffr-resonance-counter/)**
 

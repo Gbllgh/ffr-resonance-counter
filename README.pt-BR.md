@@ -1,6 +1,6 @@
 # Contador de Resonances
 
-[English](README.md) | **Português**
+[English](README.md) | **Português** | [Español](README.es.md)
 
 **[Abrir o site](https://gbllgh.github.io/ffr-resonance-counter/)**
 
