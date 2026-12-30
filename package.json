@@ -1,0 +1,13 @@
+{
+  "name": "ffr-resonance-counter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Conta as Resonances usadas em Final Fantasy Resonance a partir do save",
+  "scripts": {
+    "test": "node --test",
+    "format": "npx prettier@3 --write ."
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

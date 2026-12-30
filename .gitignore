@@ -1,0 +1,4 @@
+node_modules/
+# Nunca versionar saves pessoais
+*.sav
+.DS_Store
