@@ -4,6 +4,12 @@
 
 Shows how many Resonances you have used in **Final Fantasy Resonance** (Steam) and how many are left for the _Resonance Rapid Fire_ achievement, which asks for 400. The game does not display this number, but it does store it in the save. The site reads the file and shows it.
 
+| 362 of 400                                                           | 397 of 400                                                 | 400 of 400                                                                            |
+| -------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ![Counter at 362, with the top of the crystal empty](img/en/362.png) | ![Counter at 397, with 3 Resonances to go](img/en/397.png) | ![Counter at 400, with the crystal full and the achievement unlocked](img/en/400.png) |
+
+_The three moments come from real saves, up to the achievement unlocking._
+
 - Reads the save in your own browser, without uploading or changing the file.
 - Fills a crystal of 400 facets as the total goes up.
 - Also shows staggers, which have an achievement for 1,000.
