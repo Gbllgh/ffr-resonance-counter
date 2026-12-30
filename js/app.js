@@ -11,7 +11,7 @@
 
   // Formatação
 
-  const formatNumber = (value) => value.toLocaleString(t("locale"));
+  const formatNumber = (value) => value.toLocaleString(t("locale"), { useGrouping: "always" });
 
   function formatHours(seconds) {
     const minutes = Math.round(seconds / 60);

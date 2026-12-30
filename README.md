@@ -15,7 +15,7 @@ _The three moments come from real saves, up to the achievement unlocking._
 - Reads the save in your own browser, without uploading or changing the file.
 - Fills a crystal of 400 facets as the total goes up.
 - Also shows staggers, which have an achievement for 1,000.
-- Available in English and Portuguese. It starts in your browser's language, and the PT/EN button switches it.
+- Available in English, Portuguese and Spanish. It starts in your browser's language, and the PT/EN/ES buttons switch it.
 
 ## How to use
 
@@ -34,7 +34,7 @@ Plain HTML, CSS and JavaScript, with no build step and nothing to install.
 | `index.html`        | Page structure                                                       |
 | `css/style.css`     | Appearance; colors are variables in `:root`                          |
 | `css/vt323.woff2`   | VT323 font, kept in the project, with its license beside it          |
-| `js/i18n.js`        | Site texts in Portuguese and English                                 |
+| `js/i18n.js`        | Site texts in Portuguese, English and Spanish                        |
 | `js/save-reader.js` | Decrypts the save and extracts the player data                       |
 | `js/crystal.js`     | SVG crystal with 400 facets, one per Resonance                       |
 | `js/app.js`         | Connects everything to the page: buttons, counter and error messages |

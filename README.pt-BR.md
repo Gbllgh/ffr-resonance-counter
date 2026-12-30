@@ -15,7 +15,7 @@ _Os três momentos vêm de saves reais, até a conquista ser liberada._
 - Lê o save no próprio navegador, sem enviar nem alterar o arquivo.
 - Preenche um cristal de 400 facetas conforme o total sobe.
 - Mostra também os staggers, que têm um achievement de 1.000.
-- Disponível em português e inglês. O idioma inicial segue o do navegador, e o botão PT/EN troca.
+- Disponível em português, inglês e espanhol. O idioma inicial segue o do navegador, e os botões PT/EN/ES trocam.
 
 ## Como usar
 
@@ -36,7 +36,7 @@ HTML, CSS e JavaScript puros, sem build e sem dependências para instalar.
 | `css/vt323.woff2`   | Fonte VT323, guardada no projeto, com a licença ao lado |
 | `js/save-reader.js` | Descriptografa o save e extrai os dados do jogador      |
 | `js/crystal.js`     | Cristal em SVG com 400 facetas, uma por Resonance       |
-| `js/i18n.js`        | Textos do site em português e inglês                    |
+| `js/i18n.js`        | Textos do site em português, inglês e espanhol          |
 | `js/app.js`         | Liga tudo à tela: botões, contador e mensagens de erro  |
 
 ## Como o save é lido
