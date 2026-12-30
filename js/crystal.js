@@ -12,6 +12,11 @@ const Crystal = (() => {
   };
   const UNLIT = { left: "#1a2570", right: "#141c5c" };
   const LAST = "#ffd978";
+  // Intervalo entre uma faceta e a próxima, e tempo máximo da sequência inteira.
+  const MAX_STEP_MS = 90;
+  const TOTAL_MS = 1100;
+
+  let shown = 0;
 
   const facets = [];
   for (let col = 0; col < SIDE; col++) {
@@ -49,13 +54,28 @@ const Crystal = (() => {
   /** Desenha o cristal apagado no <svg>. */
   function mount(svg) {
     svg.innerHTML = MARKS.map(markSvg).join("") + facets.map(facetSvg).join("");
+    paint(svg, 0, { animate: false });
   }
 
-  /** Acende as primeiras `count` facetas. */
-  function paint(svg, count) {
+  /**
+   * Preenche as primeiras `count` facetas. Aqui só se marca o que mudou e a ordem;
+   * a animação em si está no CSS (.gain e .loss).
+   */
+  function paint(svg, count, { animate = true } = {}) {
+    const change = Math.abs(count - shown);
+    const step = Math.min(MAX_STEP_MS, TOTAL_MS / Math.max(1, change));
     svg.querySelectorAll("polygon").forEach((polygon, index) => {
+      const gained = animate && index >= shown && index < count;
+      const lost = animate && index >= count && index < shown;
+      // Sobe a partir da última faceta cheia; desce a partir do topo.
+      const order = gained ? index - shown : shown - 1 - index;
+      polygon.style.setProperty("--was", polygon.getAttribute("fill"));
+      polygon.style.setProperty("--delay", gained || lost ? `${Math.round(order * step)}ms` : "0ms");
+      polygon.classList.toggle("gain", gained);
+      polygon.classList.toggle("loss", lost);
       polygon.setAttribute("fill", colorOf(facets[index], index, count));
     });
+    shown = count;
   }
 
   return { mount, paint };

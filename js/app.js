@@ -55,9 +55,9 @@
     return left === 1 ? "Falta 1 Resonance." : `Faltam ${formatNumber(left)} Resonances.`;
   }
 
-  function render(current) {
+  function render(current, options) {
     const count = current ? current.res : 0;
-    Crystal.paint($("crystal"), Math.min(count, GOAL));
+    Crystal.paint($("crystal"), Math.min(count, GOAL), options);
     $("total").hidden = !current;
     $("n").textContent = current ? formatNumber(count) : "–";
     $("left").textContent = remainingText(current);
@@ -121,5 +121,5 @@
   $("copy").addEventListener("click", copyPath);
 
   Crystal.mount($("crystal"));
-  render(loadSave());
+  render(loadSave(), { animate: false }); // ao voltar ao site, mostra o total direto
 })();
