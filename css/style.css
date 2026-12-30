@@ -119,8 +119,6 @@ main {
 }
 #msg {
   color: var(--alert);
-  text-align: left;
-  white-space: pre-line;
 }
 
 /* Caminho do save */

@@ -31,8 +31,8 @@
   function loadSave() {
     try {
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
-      // A primeira versão guardava uma lista de saves.
-      return Array.isArray(stored) ? SaveReader.latest(stored) : stored;
+      // A primeira versão guardava uma lista; nesse caso, basta abrir o save de novo.
+      return Array.isArray(stored) ? null : stored;
     } catch {
       return null;
     }
@@ -51,7 +51,7 @@
   function remainingText(current) {
     if (!current) return "";
     const left = GOAL - current.res;
-    if (left <= 0) return `Meta de ${GOAL} alcançada!`;
+    if (left <= 0) return "Conquista alcançada!";
     return left === 1 ? "Falta 1 Resonance." : `Faltam ${formatNumber(left)} Resonances.`;
   }
 
@@ -69,25 +69,24 @@
 
   // Ações
 
-  async function openFiles(files) {
-    const messages = [];
-    const saves = [];
-    for (const file of files) {
-      try {
-        const save = await SaveReader.readSave(file);
-        if (!save.known) messages.push(`${file.name}: o save não traz o contador, então mostro 0.`);
-        saves.push(save);
-      } catch (error) {
-        messages.push(`${file.name}: ${error.message}`);
-      }
-    }
-    $("msg").hidden = !messages.length;
-    $("msg").textContent = messages.join("\n");
+  function showMessage(text) {
+    $("msg").hidden = !text;
+    $("msg").textContent = text;
+  }
 
-    const save = SaveReader.latest(saves);
-    if (!save) return; // mantém na tela o último save válido
-    storeSave(save);
-    render(save);
+  async function openFile(files) {
+    if (!files.length) return;
+    if (files.length > 1) return showMessage("Abra um arquivo de save por vez.");
+    const [file] = files;
+    try {
+      const save = await SaveReader.readSave(file);
+      showMessage(save.known ? "" : `${file.name}: o save não traz o contador, então mostro 0.`);
+      storeSave(save);
+      render(save);
+    } catch (error) {
+      // O último save válido continua na tela.
+      showMessage(`${file.name}: ${error.message}`);
+    }
   }
 
   async function copyPath({ currentTarget: button }) {
@@ -103,7 +102,7 @@
   }
 
   $("save-input").addEventListener("change", async ({ target }) => {
-    await openFiles([...target.files]);
+    await openFile(target.files);
     target.value = ""; // permite abrir o mesmo arquivo de novo
   });
   addEventListener("dragover", (event) => {
@@ -116,7 +115,7 @@
   addEventListener("drop", (event) => {
     event.preventDefault();
     $("drop").classList.remove("over");
-    openFiles([...event.dataTransfer.files]);
+    openFile(event.dataTransfer.files);
   });
   $("copy").addEventListener("click", copyPath);
 

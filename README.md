@@ -13,8 +13,8 @@ _A imagem usa um save fictício._
 ## Como usar
 
 1. Abra o `index.html` no navegador.
-2. Clique em **Abrir save** e cole `%LOCALAPPDATA%\FFRS\Steam` no campo de nome da janela.
-3. Entre na pasta com o número da sua conta e escolha um arquivo `GameSaveData`. Se abrir vários, o site mostra o mais recente. O `GameSaveData0.sav` é o autosave.
+2. No explorador de arquivos, cole `%LOCALAPPDATA%\FFRS\Steam` e entre na pasta com o número da sua conta.
+3. Arraste um arquivo `GameSaveData` para a página, ou clique em **Abrir save**. É um arquivo por vez. O `GameSaveData0.sav` é o autosave.
 
 O número só muda depois de salvar no jogo e abrir o arquivo de novo.
 

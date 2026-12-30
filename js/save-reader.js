@@ -154,12 +154,7 @@ const SaveReader = (() => {
     };
   }
 
-  /** Save com a data mais recente, ou null se a lista estiver vazia. */
-  function latest(saves) {
-    return saves.reduce((best, save) => (!best || save.saved > best.saved ? save : best), null);
-  }
-
-  return { readSave, latest };
+  return { readSave };
 })();
 
 if (typeof module !== "undefined") module.exports = SaveReader;
