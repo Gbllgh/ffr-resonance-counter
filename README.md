@@ -2,6 +2,12 @@
 
 Mostra quantas Resonances você já usou em **Final Fantasy Resonance** (Steam) e quantas faltam para o achievement _Resonance Rapid Fire_, que pede 400. O jogo não exibe esse número, mas grava no save. O site lê o arquivo e mostra.
 
+| 362 de 400                                                            | 397 de 400                                                      | 400 de 400                                                                            |
+| --------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| ![Contador em 362, com o topo do cristal vazio](img/contador-362.png) | ![Contador em 397, faltando 3 Resonances](img/contador-397.png) | ![Contador em 400, com o cristal cheio e a conquista alcançada](img/contador-400.png) |
+
+_Os três momentos vêm de saves reais, até a conquista ser liberada._
+
 - Lê o save no próprio navegador, sem enviar nem alterar o arquivo.
 - Preenche um cristal de 400 facetas conforme o total sobe.
 - Mostra também os staggers, que têm um achievement de 1.000.
